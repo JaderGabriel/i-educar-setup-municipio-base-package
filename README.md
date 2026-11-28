@@ -1,38 +1,49 @@
-# buriti/i-educar-setup-municipio-base-package
+# Setup município base
 
-Pacote **template** de parametrização municipal do i-Educar: um único perfil genérico (`municipio-generico-br`) que percorre o **fluxo completo** (BNCC, calendário, perfis, AEE, turmas, auditoria e `tipo_boletim`).
+Provisionamento genérico de município no i-Educar: BNCC, calendário, perfis, turmas, auditoria e tipos de boletim.
 
-Diferente do [`buriti/i-educar-setup-package`](../i-educar-setup-package), este pacote **não inclui** seeders de cidades reais (Saubara, Amélia Rodrigues, etc.). Serve como ponto de partida para novos municípios.
+Composer: `buriti/i-educar-setup-municipio-base-package`
+
+## Para que serve
+
+Acelera a implantação de uma rede do zero com um fluxo completo e reutilizável de estruturas pedagógicas e administrativas padrão.
+
+## Desenho de funções
+
+| Função | Entrega |
+| --- | --- |
+| Estrutura BNCC | Base curricular inicial |
+| Calendário letivo | Marcos anuais da rede |
+| Perfis e acessos | Tipos de usuário iniciais |
+| Turmas e estrutura escolar | Esqueleto operacional |
+| Auditoria e boletins | Tipos e parâmetros de avaliação |
+
+## Quem usa
+
+- Equipe de implantação
+- Administradores SME
+
+## Integrações
+
+- Setup package (comandos)
+- Núcleo i-Educar
 
 ## Compatibilidade
 
 | Produto | Versão |
 | --- | --- |
-| **i-Educar** | **2.12.x** (min. 2.12.0) |
-| **i-Diário** | Portabilis i-Diário (espelho Laguna) via API/SSO do core |
+| **i-Educar** | **2.12.x** |
+| **i-Diário** | Portabilis i-Diário (API / SSO do núcleo) |
 | Pacote | `1.0.1` |
 
-Declarado em `composer.json` → `extra.ieducar` e `extra.idiario`.
-
-## Comando principal
-
-```bash
-php artisan ieducar:setup-municipio-base
-```
-
-Com `APP_MULTI_TENANT=true`, a cidade e a UF do `.env` precisam ser as da conexão atual. O comando para antes de gravar se a base for outra. Ver [`docs/USO.md`](docs/USO.md).
+Declarado em `composer.json` → `extra.ieducar` / `extra.idiario`.
 
 ## Documentação
 
-| Documento | Conteúdo |
-|-----------|----------|
-| [INSTALL.md](INSTALL.md) | Instalação no i-Educar |
-| [docs/USO.md](docs/USO.md) | Uso, variáveis `.env` e opções CLI |
-| [docs/FLUXO-COMPLETO.md](docs/FLUXO-COMPLETO.md) | Ordem de execução e o que cada etapa cria |
-| [docs/CRIAR-NOVA-CIDADE.md](docs/CRIAR-NOVA-CIDADE.md) | Como derivar um município real a partir deste pacote |
+| Documento | Uso |
+| --- | --- |
+| `INSTALL.md` / `docs/` | Instalação e detalhe técnico (quando existir) |
 
-## Dependências
+---
 
-- `buriti/i-educar-setup-package` ^1.7 (serviços compartilhados, auditoria, pipeline municipal)
-- Seeders do app hospedeiro: `SeederMaster`, `ConfiguracaoEscolarSeeder`, `PerfisUsuariosMunicipioSeeder`, `GerarTurmasSeeder`, etc.
-
+Licença: **GPL-2.0-or-later** · Organização [i-Educar](https://github.com/i-Educar)
